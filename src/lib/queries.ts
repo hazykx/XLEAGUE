@@ -18,7 +18,7 @@ export const DEFAULT_SETTINGS = {
   tagline: "Amatérská League of Legends liga pro týmy z Česka a Slovenska",
   intro:
     "Vítej v naší lize! Hrajeme tři splity ročně, každý se základní částí ve skupinách a playoff. Přihlas se přes Discord, založ tým, pozvi spoluhráče a přihlas se do nadcházejícího splitu.",
-  discordUrl: "",
+  discordUrl: "https://discord.gg/nw5DvRP27a",
   rules: "",
 };
 export type Settings = typeof DEFAULT_SETTINGS;
