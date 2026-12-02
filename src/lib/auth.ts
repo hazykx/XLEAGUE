@@ -42,6 +42,40 @@ const providers: NextAuthOptions["providers"] = [
     clientId: process.env.DISCORD_CLIENT_ID ?? "",
     clientSecret: process.env.DISCORD_CLIENT_SECRET ?? "",
     authorization: { params: { scope: "identify" } },
+    // Discord posílá v návratu parametr `iss`, který openid-client odmítá –
+    // výměnu kódu za token proto děláme přímo.
+    token: {
+      url: "https://discord.com/api/oauth2/token",
+      async request({ params, provider, checks }) {
+        // ochrana proti CSRF – ověříme state ručně (dělal by to openid-client)
+        if (!checks.state || params.state !== checks.state) throw new Error("Neplatný OAuth state.");
+        const body = new URLSearchParams({
+          grant_type: "authorization_code",
+          code: String(params.code ?? ""),
+          redirect_uri: provider.callbackUrl,
+          client_id: process.env.DISCORD_CLIENT_ID ?? "",
+          client_secret: process.env.DISCORD_CLIENT_SECRET ?? "",
+        });
+        const res = await fetch("https://discord.com/api/oauth2/token", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body,
+        });
+        const tokens = await res.json();
+        if (!res.ok) throw new Error(`Discord token error: ${JSON.stringify(tokens)}`);
+        return { tokens };
+      },
+    },
+    userinfo: {
+      url: "https://discord.com/api/users/@me",
+      async request({ tokens }) {
+        const res = await fetch("https://discord.com/api/users/@me", {
+          headers: { Authorization: `Bearer ${tokens.access_token}` },
+        });
+        if (!res.ok) throw new Error(`Discord profil: ${res.status}`);
+        return res.json();
+      },
+    },
   }),
 ];
 
