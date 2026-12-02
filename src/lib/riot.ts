@@ -122,7 +122,12 @@ export async function refreshAccount(accountId: string) {
 export async function refreshStale(accountIds: string[], force = false) {
   if (!riotEnabled() || accountIds.length === 0) return;
   const accs = await db.select().from(lolAccounts).where(inArray(lolAccounts.id, accountIds));
-  const stale = accs.filter((a) => force || !a.rankUpdatedAt || Date.now() - a.rankUpdatedAt.getTime() > RANK_TTL_MS);
+  const stale = accs.filter((a) => {
+    if (force || !a.rankUpdatedAt) return true;
+    const age = Date.now() - a.rankUpdatedAt.getTime();
+    // neúspěšné načtení zkusíme znovu po 2 minutách
+    return age > (a.riotError ? 2 * 60 * 1000 : RANK_TTL_MS);
+  });
   for (const a of stale.slice(0, 10)) await refreshAccount(a.id);
 }
 
