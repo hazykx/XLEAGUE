@@ -43,16 +43,19 @@ class RiotError extends Error {
 
 async function riotGet<T>(url: string): Promise<T> {
   const res = await fetch(url, {
-    headers: { "X-Riot-Token": process.env.RIOT_API_KEY ?? "" },
+    headers: { "X-Riot-Token": (process.env.RIOT_API_KEY ?? "").trim() },
     cache: "no-store",
     signal: AbortSignal.timeout(6000),
   });
   if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    const endpoint = new URL(url).pathname.split("/").slice(0, 5).join("/");
+    console.error(`[riot] ${res.status} ${new URL(url).host}${endpoint} ${body.slice(0, 200)}`);
     const msg =
       res.status === 404
         ? "Účet nenalezen – zkontroluj Riot ID a server."
         : res.status === 401 || res.status === 403
-          ? "Neplatný nebo prošlý Riot API klíč."
+          ? `Riot API odmítl klíč (${res.status} u ${endpoint.includes("account") ? "účtu" : endpoint.includes("league") ? "ranku" : "summonera"}).`
           : res.status === 429
             ? "Riot API: příliš mnoho požadavků, zkus to za chvíli."
             : `Riot API chyba ${res.status}`;
