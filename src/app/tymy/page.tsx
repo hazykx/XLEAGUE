@@ -126,7 +126,7 @@ export default async function TeamsPage({ searchParams }: { searchParams: Promis
                             <div className="min-w-0">
                               <div className="truncate text-sm font-semibold">{userName(m.user)}</div>
                               <div className="mono flex items-center gap-1 text-[11px] text-muted">
-                                <PositionIcon pos={pos} className="h-3 w-3" />
+                                <PositionIcon pos={pos} className="h-4 w-4" />
                                 {label}
                               </div>
                             </div>
@@ -137,7 +137,7 @@ export default async function TeamsPage({ searchParams }: { searchParams: Promis
                             <div>
                               <div className="text-sm text-muted">—</div>
                               <div className="mono flex items-center gap-1 text-[11px] text-muted">
-                                <PositionIcon pos={pos} className="h-3 w-3" />
+                                <PositionIcon pos={pos} className="h-4 w-4" />
                                 {label}
                               </div>
                             </div>

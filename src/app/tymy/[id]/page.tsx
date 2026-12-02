@@ -7,6 +7,7 @@ import { getChampionStats, getTeamMatches, getTeamStats, getPlayerStats } from "
 import { getStaticData } from "@/lib/ddragon";
 import { Avatar, ChampIcon, Empty, PageHeader, TeamLogo } from "@/components/ui";
 import { MatchCard } from "@/components/MatchCard";
+import { PositionIcon } from "@/components/PositionIcon";
 import { discordAvatar, fmtDuration, kda, pct, POSITION_LABELS, REG_STATUS_LABELS, TEAM_ROLE_LABELS, userName } from "@/lib/format";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -81,7 +82,8 @@ export default async function TeamPage({ params }: { params: Promise<{ id: strin
                     <Avatar src={discordAvatar(m.user)} size={36} />
                     <div className="flex-1">
                       <div className="font-semibold">{userName(m.user)}</div>
-                      <div className="text-xs text-muted">
+                      <div className="flex items-center gap-1.5 text-xs text-muted">
+                        {m.position && <PositionIcon pos={m.position} className="h-4 w-4" />}
                         {m.position ? POSITION_LABELS[m.position] : "—"} · {TEAM_ROLE_LABELS[m.role]}
                       </div>
                     </div>
