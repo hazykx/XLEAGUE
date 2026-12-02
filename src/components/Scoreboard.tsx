@@ -71,7 +71,7 @@ export function Scoreboard({ game, dd }: { game: G; dd: StaticData }) {
         <TeamLogo team={team} size={32} />
         <div>
           <div className="font-bold">{team?.name ?? (side === "BLUE" ? "Modrý tým" : "Červený tým")}</div>
-          <div className={`text-xs font-bold uppercase ${won ? "text-emerald-300" : "text-red-300"}`}>{won ? "Výhra" : "Prohra"}</div>
+          <div className={`text-xs font-bold uppercase ${won ? "text-accent" : "text-red-300"}`}>{won ? "Výhra" : "Prohra"}</div>
         </div>
         <div className="ml-auto flex gap-5 text-sm">
           <Stat label="K / D / A" value={`${sum(ps, "kills")} / ${sum(ps, "deaths")} / ${sum(ps, "assists")}`} />
@@ -105,7 +105,7 @@ export function Scoreboard({ game, dd }: { game: G; dd: StaticData }) {
                 <div className="flex items-center gap-2">
                   <div className="relative">
                     <ChampIcon v={dd.version} champ={p.champion} size={38} name={dd.champions[p.champion]} />
-                    <span className="absolute -bottom-1 -right-1 rounded bg-bg px-1 text-[10px] font-bold text-gold-2">{p.level}</span>
+                    <span className="absolute -bottom-1 -right-1 rounded bg-bg px-1 text-[10px] font-bold text-fg">{p.level}</span>
                   </div>
                   <div className="flex flex-col gap-0.5">
                     {[p.spell1, p.spell2].map((s, i) =>
@@ -118,7 +118,7 @@ export function Scoreboard({ game, dd }: { game: G; dd: StaticData }) {
                   </div>
                   <div className="min-w-0">
                     {p.userId ? (
-                      <Link href={`/hraci/${p.userId}`} className="font-semibold hover:text-gold">
+                      <Link href={`/hraci/${p.userId}`} className="font-semibold hover:text-accent">
                         {p.user?.displayName || p.user?.username || p.riotName}
                       </Link>
                     ) : (
@@ -173,7 +173,7 @@ export function Scoreboard({ game, dd }: { game: G; dd: StaticData }) {
   return (
     <div className="card overflow-hidden">
       <div className="flex items-center justify-between border-b border-line px-4 py-3 text-sm">
-        <span className="h-display font-bold uppercase text-gold-2">Hra {game.gameNumber}</span>
+        <span className="h-display font-bold text-fg">Hra {game.gameNumber}</span>
         <span className="flex items-center gap-3 text-muted">
           <span>⏱ {fmtDuration(game.durationSec)}</span>
           {game.patch && <span>Patch {game.patch}</span>}
@@ -195,7 +195,7 @@ export function Scoreboard({ game, dd }: { game: G; dd: StaticData }) {
 function Stat({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="text-center">
-      <div className="font-bold text-gold-2">{value}</div>
+      <div className="font-bold text-fg">{value}</div>
       <div className="text-[10px] uppercase text-muted">{label}</div>
     </div>
   );

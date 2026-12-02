@@ -21,40 +21,62 @@ export default async function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-line">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(200,170,110,0.12),transparent_40%,rgba(10,200,185,0.08))]" />
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border border-gold/10" />
-        <div className="pointer-events-none absolute -right-8 -top-8 h-64 w-64 rounded-full border border-gold/15" />
-        <div className="container-page relative py-16 sm:py-24">
-          {split && (
-            <span className="badge-gold mb-5">
-              {split.name} · {SPLIT_STATUS_LABELS[split.status]}
-            </span>
-          )}
-          <h1 className="h-display max-w-3xl text-4xl font-bold uppercase leading-tight text-gold-2 sm:text-6xl">
-            {s.leagueName}
-          </h1>
-          <p className="mt-3 max-w-2xl text-lg text-teal">{s.tagline}</p>
-          <p className="mt-6 max-w-2xl whitespace-pre-line leading-relaxed text-muted">{s.intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {user ? (
-              <Link href="/muj-tym" className="btn-primary">
-                Můj tým
+      <section className="relative overflow-hidden border-b border-line/80">
+        <div className="pointer-events-none absolute -right-40 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-accent/10 blur-[120px]" />
+        <div className="container-page relative grid gap-10 py-20 sm:py-28 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <div>
+            <div className="mono mb-6 flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.15em] text-muted">
+              <span className="inline-flex items-center gap-2 text-accent">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
+                {split ? SPLIT_STATUS_LABELS[split.status] : "Připravujeme"}
+              </span>
+              {split && <span>/ {split.name}</span>}
+            </div>
+            <h1 className="h-display max-w-3xl text-5xl leading-[0.95] text-fg sm:text-7xl">{s.leagueName}</h1>
+            <p className="mt-5 max-w-2xl text-lg text-accent">{s.tagline}</p>
+            <p className="mt-4 max-w-2xl whitespace-pre-line leading-relaxed text-muted">{s.intro}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              {user ? (
+                <Link href="/muj-tym" className="btn-primary px-5 py-2.5">
+                  Můj tým →
+                </Link>
+              ) : (
+                <Link href="/prihlaseni" className="btn-primary px-5 py-2.5">
+                  Přihlásit přes Discord →
+                </Link>
+              )}
+              <Link href="/tymy" className="btn-secondary px-5 py-2.5">
+                Týmy
               </Link>
-            ) : (
-              <Link href="/prihlaseni" className="btn-discord">
-                Přihlásit se přes Discord
-              </Link>
-            )}
-            <Link href="/tymy" className="btn-secondary">
-              Prohlédnout týmy
-            </Link>
-            {s.discordUrl && (
-              <a href={s.discordUrl} target="_blank" rel="noreferrer" className="btn-secondary">
-                Připojit se na Discord
-              </a>
-            )}
+              {s.discordUrl && (
+                <a href={s.discordUrl} target="_blank" rel="noreferrer" className="btn-ghost px-5 py-2.5">
+                  Discord server ↗
+                </a>
+              )}
+            </div>
           </div>
+          {split && (
+            <div className="card mono hidden p-5 text-sm lg:block">
+              <div className="mb-4 flex items-center justify-between text-xs uppercase tracking-[0.12em] text-muted">
+                <span>split.info</span>
+                <span className="text-accent">●</span>
+              </div>
+              <dl className="space-y-3">
+                {[
+                  ["název", split.name],
+                  ["stav", SPLIT_STATUS_LABELS[split.status]],
+                  ["start", fmtDate(split.startDate)],
+                  ["konec", fmtDate(split.endDate)],
+                  ["soupiska", `${split.minRoster}–${split.maxRoster} hráčů`],
+                ].map(([k, v]) => (
+                  <div key={k} className="flex justify-between gap-4 border-b border-line/60 pb-3 last:border-0 last:pb-0">
+                    <dt className="text-muted">{k}</dt>
+                    <dd className="text-right text-fg">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
         </div>
       </section>
 
@@ -77,8 +99,8 @@ export default async function Home() {
             ["03", "Přihlas tým do splitu", "Kapitán vybere soupisku a přihlásí tým do nadcházejícího splitu. Pak už jen hrát!"],
           ].map(([n, t, d]) => (
             <div key={n} className="card card-pad">
-              <div className="h-display text-3xl font-bold text-gold/40">{n}</div>
-              <h3 className="mt-2 font-bold text-gold-2">{t}</h3>
+              <div className="mono text-sm text-accent">{n}</div>
+              <h3 className="mt-2 font-bold text-fg">{t}</h3>
               <p className="mt-2 text-sm text-muted">{d}</p>
             </div>
           ))}
@@ -110,8 +132,8 @@ async function RegistrationSection({
       <div className="card overflow-hidden">
         <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <span className="badge-teal">Registrace otevřena</span>
-            <h2 className="h-display mt-3 text-3xl font-bold uppercase text-gold-2">{split.name}</h2>
+            <span className="badge-accent">Registrace otevřena</span>
+            <h2 className="h-display mt-3 text-3xl font-bold text-fg">{split.name}</h2>
             {split.description && <p className="mt-3 whitespace-pre-line text-muted">{split.description}</p>}
             <dl className="mt-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
               <div>
@@ -124,7 +146,7 @@ async function RegistrationSection({
               </div>
               <div>
                 <dt className="label">Uzávěrka registrací</dt>
-                <dd className="font-semibold text-gold">{split.registrationDeadline ? fmtDateTime(split.registrationDeadline) : "–"}</dd>
+                <dd className="font-semibold text-accent">{split.registrationDeadline ? fmtDateTime(split.registrationDeadline) : "–"}</dd>
               </div>
               <div>
                 <dt className="label">Soupiska</dt>
@@ -150,7 +172,7 @@ async function RegistrationSection({
                 </Link>
               ) : myReg ? (
                 <div className="flex items-center gap-3">
-                  <span className={myReg.status === "APPROVED" ? "badge-green" : "badge-gold"}>
+                  <span className={myReg.status === "APPROVED" ? "badge-green" : "badge-accent"}>
                     {myReg.status === "APPROVED" ? "Tvůj tým je přihlášen ✓" : "Přihláška čeká na schválení"}
                   </span>
                   <Link href="/muj-tym" className="link text-sm">
@@ -176,7 +198,7 @@ async function RegistrationSection({
                   <Link
                     key={r.id}
                     href={`/tymy/${r.teamId}`}
-                    className="flex items-center gap-2 rounded-lg border border-line bg-panel-2/60 p-2 hover:border-gold/50"
+                    className="flex items-center gap-2 rounded-lg border border-line bg-panel-2/60 p-2 hover:border-accent/50"
                   >
                     <TeamLogo team={r.team} size={32} />
                     <div className="min-w-0">
@@ -201,7 +223,7 @@ async function SeasonSection({ splitId }: { splitId: string }) {
     getRecentResults(splitId, 4),
   ]);
   return (
-    <section className="container-page grid gap-8 py-12 lg:grid-cols-[1.4fr_1fr]">
+    <section className="container-page grid gap-8 py-12 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
       <div>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="section-title">Tabulky skupin</h2>

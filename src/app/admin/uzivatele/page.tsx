@@ -17,7 +17,7 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
   });
   return (
     <>
-      <h1 className="h-display text-3xl font-bold uppercase text-gold-2">Hráči</h1>
+      <h1 className="h-display text-3xl font-bold text-fg">Hráči</h1>
       <form className="flex gap-2">
         <input name="q" defaultValue={q} className="input max-w-sm" placeholder="Hledat jméno nebo Discord ID…" />
         <button className="btn-secondary">Hledat</button>
@@ -29,7 +29,7 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
               <Avatar src={discordAvatar(u)} size={32} />
               <span className="font-semibold">{userName(u)}</span>
               <span className="text-xs text-muted">@{u.username} · {u.discordId}</span>
-              {u.role === "ADMIN" && <span className="badge-gold">Admin</span>}
+              {u.role === "ADMIN" && <span className="badge-accent">Admin</span>}
               <span className="ml-auto text-xs text-muted">
                 {u.memberships[0]?.team.tag ?? "bez týmu"} · {u.lolAccounts.length} účtů · od {fmtDate(u.createdAt)}
               </span>

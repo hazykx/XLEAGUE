@@ -144,17 +144,17 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
           Veřejná stránka týmu
         </Link>
       </PageHeader>
-      <div className="container-page grid gap-6 py-8 lg:grid-cols-[1.4fr_1fr]">
+      <div className="container-page grid gap-6 py-8 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
         <div className="space-y-6">
           {/* Registrace do splitu */}
           {openSplits.map((split) => {
             const reg = regs.find((r) => r.splitId === split.id);
             const rosterIds = new Set(reg?.roster.map((r) => r.userId) ?? members.map((m) => m.userId));
             return (
-              <div key={split.id} id="registrace" className="card card-pad border-teal/40">
+              <div key={split.id} id="registrace" className="card card-pad border-accent/40">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="section-title text-base">Registrace: {split.name}</h2>
-                  {reg && <span className={reg.status === "APPROVED" ? "badge-green" : reg.status === "REJECTED" ? "badge-red" : "badge-gold"}>{REG_STATUS_LABELS[reg.status]}</span>}
+                  {reg && <span className={reg.status === "APPROVED" ? "badge-green" : reg.status === "REJECTED" ? "badge-red" : "badge-accent"}>{REG_STATUS_LABELS[reg.status]}</span>}
                 </div>
                 {split.registrationDeadline && <p className="mt-1 text-sm text-muted">Uzávěrka: {fmtDateTime(split.registrationDeadline)}</p>}
                 {!isCaptain ? (
@@ -169,8 +169,8 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
                     </p>
                     <div className="grid gap-2 sm:grid-cols-2">
                       {members.map((m) => (
-                        <label key={m.id} className="flex cursor-pointer items-center gap-3 rounded-lg border border-line bg-panel-2/50 p-2 hover:border-gold/40">
-                          <input type="checkbox" name="players" value={m.userId} defaultChecked={rosterIds.has(m.userId)} className="accent-[#c8aa6e]" />
+                        <label key={m.id} className="flex cursor-pointer items-center gap-3 rounded-lg border border-line bg-panel-2/50 p-2 hover:border-accent/40">
+                          <input type="checkbox" name="players" value={m.userId} defaultChecked={rosterIds.has(m.userId)} className="accent-[#c9ec4a]" />
                           <Avatar src={discordAvatar(m.user)} size={24} />
                           <span className="text-sm font-semibold">{userName(m.user)}</span>
                           {m.position && <span className="ml-auto text-xs text-muted">{POSITION_LABELS[m.position]}</span>}
@@ -200,7 +200,7 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
                 <div key={m.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-panel-2/50 p-3">
                   <Avatar src={discordAvatar(m.user)} size={36} />
                   <div className="min-w-0 flex-1">
-                    <Link href={`/hraci/${m.userId}`} className="font-semibold hover:text-gold">
+                    <Link href={`/hraci/${m.userId}`} className="font-semibold hover:text-accent">
                       {userName(m.user)}
                     </Link>
                     <div className="text-xs text-muted">
@@ -294,7 +294,7 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
               <TeamLogo team={team} size={72} />
               <div>
                 <div className="text-xl font-bold">{team.name}</div>
-                <div className="badge-gold mt-1">{team.tag}</div>
+                <div className="badge-accent mt-1">{team.tag}</div>
               </div>
             </div>
             {isCaptain ? (

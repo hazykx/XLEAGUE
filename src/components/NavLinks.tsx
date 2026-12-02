@@ -14,8 +14,8 @@ export function NavLinks({ links }: { links: { href: string; label: string }[] }
           <Link
             key={l.href}
             href={l.href}
-            className={`rounded-md px-3 py-2 text-sm font-semibold uppercase tracking-wide transition ${
-              active(l.href) ? "text-gold" : "text-muted hover:text-gold-2"
+            className={`mono rounded-md px-3 py-1.5 text-xs uppercase tracking-[0.08em] transition ${
+              active(l.href) ? "bg-accent/10 text-accent" : "text-muted hover:bg-white/5 hover:text-fg"
             }`}
           >
             {l.label}
@@ -32,8 +32,8 @@ export function NavLinks({ links }: { links: { href: string; label: string }[] }
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className={`block rounded-md px-3 py-2 text-sm font-semibold uppercase ${
-                active(l.href) ? "text-gold" : "text-muted"
+              className={`mono block rounded-md px-3 py-2 text-xs uppercase tracking-wider ${
+                active(l.href) ? "text-accent" : "text-muted"
               }`}
             >
               {l.label}

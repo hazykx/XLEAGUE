@@ -11,7 +11,7 @@ export default async function AdminSplits() {
   const list = await db.query.splits.findMany({ orderBy: [desc(splits.year), desc(splits.number)] });
   return (
     <>
-      <h1 className="h-display text-3xl font-bold uppercase text-gold-2">Splity</h1>
+      <h1 className="h-display text-3xl font-bold text-fg">Splity</h1>
       <div className="card overflow-x-auto">
         <table className="table">
           <thead>
@@ -31,7 +31,7 @@ export default async function AdminSplits() {
                   {s.year} / {s.number}
                 </td>
                 <td>
-                  <span className={s.status === "ONGOING" ? "badge-teal" : s.status === "REGISTRATION" ? "badge-gold" : "badge-muted"}>{SPLIT_STATUS_LABELS[s.status]}</span>
+                  <span className={s.status === "ONGOING" ? "badge-accent" : s.status === "REGISTRATION" ? "badge-accent" : "badge-muted"}>{SPLIT_STATUS_LABELS[s.status]}</span>
                 </td>
                 <td className="text-muted">
                   {fmtDate(s.startDate)} – {fmtDate(s.endDate)}

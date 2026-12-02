@@ -25,7 +25,7 @@ export default async function MatchesPage({ searchParams }: { searchParams: Prom
   const tab = (f: string, label: string) => (
     <Link
       href={`/zapasy?${new URLSearchParams({ ...(split ? { split: split.id } : {}), filtr: f })}`}
-      className={`rounded-md px-3 py-1.5 text-sm font-semibold ${filter === f ? "bg-gold text-bg" : "text-muted hover:text-gold-2"}`}
+      className={`rounded-md px-3 py-1.5 text-sm font-semibold ${filter === f ? "bg-accent text-bg" : "text-muted hover:text-fg"}`}
     >
       {label}
     </Link>
@@ -46,7 +46,7 @@ export default async function MatchesPage({ searchParams }: { searchParams: Prom
         {[...sections.entries()].map(([title, ms]) => (
           <section key={title}>
             <h2 className="section-title mb-3 text-base">{title}</h2>
-            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
               {ms.map((m) => (
                 <MatchCard key={m.id} m={m} />
               ))}

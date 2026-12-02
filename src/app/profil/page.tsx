@@ -25,7 +25,7 @@ export default async function ProfilePage() {
           Zobrazit veřejný profil
         </Link>
       </PageHeader>
-      <div className="container-page grid gap-6 py-8 lg:grid-cols-[1fr_1.3fr]">
+      <div className="container-page grid gap-6 py-8 lg:grid-cols-[1fr_1.3fr] [&>*]:min-w-0">
         <div className="space-y-6">
           <div className="card card-pad">
             <div className="flex items-center gap-4">
@@ -33,13 +33,13 @@ export default async function ProfilePage() {
               <div>
                 <div className="text-xl font-bold">{userName(user)}</div>
                 <div className="text-sm text-muted">Discord: @{user.username}</div>
-                {user.role === "ADMIN" && <span className="badge-gold mt-1">Admin</span>}
+                {user.role === "ADMIN" && <span className="badge-accent mt-1">Admin</span>}
               </div>
             </div>
             <div className="mt-5 border-t border-line pt-5">
               <div className="label">Tým</div>
               {membership ? (
-                <Link href={`/tymy/${membership.teamId}`} className="flex items-center gap-3 hover:text-gold">
+                <Link href={`/tymy/${membership.teamId}`} className="flex items-center gap-3 hover:text-accent">
                   <TeamLogo team={membership.team} size={36} />
                   <span className="font-semibold">{membership.team.name}</span>
                 </Link>
@@ -91,7 +91,7 @@ export default async function ProfilePage() {
                   <span className="font-semibold">{a.gameName}</span>
                   <span className="text-muted">#{a.tagLine}</span>
                   <span className="badge-muted ml-2">{a.server}</span>
-                  {a.isMain && <span className="badge-gold ml-2">Hlavní</span>}
+                  {a.isMain && <span className="badge-accent ml-2">Hlavní</span>}
                 </div>
                 {!a.isMain && (
                   <ActionForm action={setMainLolAccount} inlineMessage={false}>

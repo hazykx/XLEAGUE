@@ -36,7 +36,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
       <PageHeader title="Statistiky" subtitle={`${allTime ? "Všechny splity" : split?.name ?? ""} · ${total} odehraných her`}>
         <div className="flex rounded-lg border border-line bg-panel p-1">
           {tabs.map(([k, l]) => (
-            <Link key={k} href={link({ tab: k, sort: undefined })} className={`rounded-md px-3 py-1.5 text-sm font-semibold ${tab === k ? "bg-gold text-bg" : "text-muted hover:text-gold-2"}`}>
+            <Link key={k} href={link({ tab: k, sort: undefined })} className={`rounded-md px-3 py-1.5 text-sm font-semibold ${tab === k ? "bg-accent text-bg" : "text-muted hover:text-fg"}`}>
               {l}
             </Link>
           ))}
@@ -62,7 +62,7 @@ function SortTh({ k, label, sort, link, def }: { k: string; label: string; sort?
   const active = sort === k || (!sort && def);
   return (
     <th className="text-center">
-      <Link href={link({ sort: k })} className={active ? "text-gold" : "hover:text-gold-2"}>
+      <Link href={link({ sort: k })} className={active ? "text-accent" : "hover:text-fg"}>
         {label}
         {active ? " ▼" : ""}
       </Link>
@@ -108,7 +108,7 @@ async function PlayerTable({ splitId, sort, min, link }: { splitId: string | nul
       <div className="flex items-center gap-2 border-b border-line px-4 py-3 text-sm text-muted">
         Min. her:
         {[1, 3, 5, 10].map((n) => (
-          <Link key={n} href={link({ min: String(n) })} className={min === n ? "badge-gold" : "badge-muted"}>
+          <Link key={n} href={link({ min: String(n) })} className={min === n ? "badge-accent" : "badge-muted"}>
             {n}+
           </Link>
         ))}
@@ -141,7 +141,7 @@ async function PlayerTable({ splitId, sort, min, link }: { splitId: string | nul
                 <td className="text-muted">{i + 1}</td>
                 <td>
                   {r.userId ? (
-                    <Link href={`/hraci/${r.userId}`} className="flex items-center gap-2 font-semibold hover:text-gold">
+                    <Link href={`/hraci/${r.userId}`} className="flex items-center gap-2 font-semibold hover:text-accent">
                       <Avatar src={discordAvatar({ discordId: r.discordId!, avatar: r.avatar })} size={24} />
                       {r.displayName || r.username}
                     </Link>
@@ -151,7 +151,7 @@ async function PlayerTable({ splitId, sort, min, link }: { splitId: string | nul
                 </td>
                 <td>
                   {r.teamId && (
-                    <Link href={`/tymy/${r.teamId}`} className="flex items-center gap-1.5 hover:text-gold">
+                    <Link href={`/tymy/${r.teamId}`} className="flex items-center gap-1.5 hover:text-accent">
                       <TeamLogo team={{ id: r.teamId, name: r.teamTag ?? "", tag: r.teamTag ?? "", logoUrl: r.teamLogo }} size={20} />
                       <span className="text-xs">{r.teamTag}</span>
                     </Link>
@@ -160,7 +160,7 @@ async function PlayerTable({ splitId, sort, min, link }: { splitId: string | nul
                 <td className="text-xs text-muted">{r.position ? POSITION_LABELS[r.position] : "–"}</td>
                 <td className="text-center">{r.games}</td>
                 <td className="text-center">{pct(r.wins, r.games)}</td>
-                <td className="text-center font-bold text-gold">{kda(r.kills, r.deaths, r.assists)}</td>
+                <td className="text-center font-bold text-accent">{kda(r.kills, r.deaths, r.assists)}</td>
                 <td className="text-center">{(r.kills / r.games).toFixed(1)}</td>
                 <td className="text-center">{(r.deaths / r.games).toFixed(1)}</td>
                 <td className="text-center">{(r.assists / r.games).toFixed(1)}</td>
@@ -218,13 +218,13 @@ async function TeamTable({ splitId, sort, link }: { splitId: string | null; sort
             <tr key={r.teamId}>
               <td className="text-muted">{i + 1}</td>
               <td>
-                <Link href={`/tymy/${r.teamId}`} className="flex items-center gap-2 font-semibold hover:text-gold">
+                <Link href={`/tymy/${r.teamId}`} className="flex items-center gap-2 font-semibold hover:text-accent">
                   <TeamLogo team={{ id: r.teamId, name: r.name, tag: r.tag, logoUrl: r.logoUrl }} size={26} />
                   {r.name}
                 </Link>
               </td>
               <td className="text-center">{r.games}</td>
-              <td className="text-center font-bold text-gold">{pct(r.wins, r.games)}</td>
+              <td className="text-center font-bold text-accent">{pct(r.wins, r.games)}</td>
               <td className="text-center">{(r.kills / r.games).toFixed(1)}</td>
               <td className="text-center">{(r.deaths / r.games).toFixed(1)}</td>
               <td className="text-center">{fmtK(r.gold / r.games)}</td>
@@ -290,7 +290,7 @@ async function ChampTable({
               </td>
               <td className="text-center">{r.picks}</td>
               <td className="text-center">{pct(r.picks, total)}</td>
-              <td className={`text-center font-bold ${r.wins / r.picks >= 0.5 ? "text-emerald-300" : "text-red-300"}`}>{pct(r.wins, r.picks)}</td>
+              <td className={`text-center font-bold ${r.wins / r.picks >= 0.5 ? "text-accent" : "text-red-300"}`}>{pct(r.wins, r.picks)}</td>
               <td className="text-center">{kda(r.kills, r.deaths, r.assists)}</td>
               <td className="text-center text-muted">
                 {(r.kills / r.picks).toFixed(1)} / {(r.deaths / r.picks).toFixed(1)} / {(r.assists / r.picks).toFixed(1)}

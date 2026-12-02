@@ -50,7 +50,7 @@ export default async function AdminSplitPage({ params }: { params: Promise<{ id:
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link href="/admin/splity" className="link text-sm">← Splity</Link>
-          <h1 className="h-display text-3xl font-bold uppercase text-gold-2">{split.name}</h1>
+          <h1 className="h-display text-3xl font-bold text-fg">{split.name}</h1>
         </div>
         <div className="flex gap-2 text-sm">
           <Link href={`/tabulka?split=${id}`} className="btn-secondary btn-sm">Tabulka na webu</Link>
@@ -81,7 +81,7 @@ export default async function AdminSplitPage({ params }: { params: Promise<{ id:
                   {r.team.name} <span className="text-muted">[{r.team.tag}]</span>
                 </span>
                 <span className="text-xs text-muted">{r.roster.length} hráčů</span>
-                <span className={r.status === "APPROVED" ? "badge-green" : r.status === "REJECTED" ? "badge-red" : "badge-gold"}>{REG_STATUS_LABELS[r.status]}</span>
+                <span className={r.status === "APPROVED" ? "badge-green" : r.status === "REJECTED" ? "badge-red" : "badge-accent"}>{REG_STATUS_LABELS[r.status]}</span>
               </summary>
               <div className="border-t border-line p-3">
                 <p className="mb-3 text-sm text-muted">Soupiska: {r.roster.map((e) => userName(e.user)).join(", ") || "—"}</p>
@@ -141,7 +141,7 @@ export default async function AdminSplitPage({ params }: { params: Promise<{ id:
           {groupList.map((g) => (
             <div key={g.id} className="rounded-lg border border-line bg-panel-2/40 p-4">
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="font-bold text-gold-2">Skupina {g.name}</h3>
+                <h3 className="font-bold text-fg">Skupina {g.name}</h3>
                 <ActionForm action={deleteGroup} inlineMessage={false} confirm={`Smazat skupinu ${g.name}? Zápasy zůstanou, ale ztratí přiřazení ke skupině.`}>
                   <input type="hidden" name="id" value={g.id} />
                   <SubmitButton className="btn-ghost btn-sm">Smazat</SubmitButton>
@@ -174,7 +174,7 @@ export default async function AdminSplitPage({ params }: { params: Promise<{ id:
                 <SubmitButton className="btn-secondary btn-sm">Přidat</SubmitButton>
               </ActionForm>
               <details className="mt-3 border-t border-line pt-3">
-                <summary className="cursor-pointer text-sm font-semibold text-teal">Vygenerovat rozpis (každý s každým)</summary>
+                <summary className="cursor-pointer text-sm font-semibold text-accent">Vygenerovat rozpis (každý s každým)</summary>
                 <ActionForm action={generateRoundRobin} className="mt-3 grid grid-cols-2 gap-2">
                   <input type="hidden" name="groupId" value={g.id} />
                   <div>
@@ -267,7 +267,7 @@ export default async function AdminSplitPage({ params }: { params: Promise<{ id:
           </table>
         </div>
         <details className="mt-4 border-t border-line pt-4">
-          <summary className="cursor-pointer font-semibold text-teal">+ Přidat zápas ručně (např. playoff)</summary>
+          <summary className="cursor-pointer font-semibold text-accent">+ Přidat zápas ručně (např. playoff)</summary>
           <ActionForm action={createMatch} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <input type="hidden" name="splitId" value={id} />
             <div>

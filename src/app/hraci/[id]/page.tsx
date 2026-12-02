@@ -43,13 +43,13 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
         <div className="container-page flex flex-col items-center gap-6 py-10 sm:flex-row">
           <Avatar src={discordAvatar(user)} size={104} />
           <div className="text-center sm:text-left">
-            <h1 className="h-display text-4xl font-bold uppercase text-gold-2">{userName(user)}</h1>
+            <h1 className="h-display text-4xl font-bold text-fg">{userName(user)}</h1>
             <div className="mt-1 text-sm text-muted">
               @{user.username}
               {user.mainRole && <> · {POSITION_LABELS[user.mainRole]}</>}
             </div>
             {membership && (
-              <Link href={`/tymy/${membership.teamId}`} className="mt-3 inline-flex items-center gap-2 hover:text-gold">
+              <Link href={`/tymy/${membership.teamId}`} className="mt-3 inline-flex items-center gap-2 hover:text-accent">
                 <TeamLogo team={membership.team} size={28} />
                 <span className="font-semibold">{membership.team.name}</span>
               </Link>
@@ -66,7 +66,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
         </div>
       </div>
 
-      <div className="container-page grid gap-6 py-8 lg:grid-cols-[1fr_2fr]">
+      <div className="container-page grid gap-6 py-8 lg:grid-cols-[1fr_2fr] [&>*]:min-w-0">
         <div className="space-y-6">
           <div className="card card-pad">
             <h2 className="section-title mb-3 text-base">LoL účty</h2>
@@ -79,7 +79,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                     <span className="font-semibold">{a.gameName}</span>
                     <span className="text-muted">#{a.tagLine}</span>
                     <span className="badge-muted">{a.server}</span>
-                    {a.isMain && <span className="badge-gold">Hlavní</span>}
+                    {a.isMain && <span className="badge-accent">Hlavní</span>}
                   </li>
                 ))}
               </ul>
@@ -110,8 +110,8 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                     <ChampIcon v={dd.version} champ={ch.champion} size={30} name={dd.champions[ch.champion]} />
                     <span className="flex-1 font-semibold">{dd.champions[ch.champion] ?? ch.champion}</span>
                     <span className="text-muted">{ch.picks}×</span>
-                    <span className={ch.wins / ch.picks >= 0.5 ? "text-emerald-300" : "text-red-300"}>{pct(ch.wins, ch.picks)}</span>
-                    <span className="w-12 text-right text-gold">{kda(ch.kills, ch.deaths, ch.assists)}</span>
+                    <span className={ch.wins / ch.picks >= 0.5 ? "text-accent" : "text-red-300"}>{pct(ch.wins, ch.picks)}</span>
+                    <span className="w-12 text-right text-accent">{kda(ch.kills, ch.deaths, ch.assists)}</span>
                   </div>
                 ))}
               </div>
@@ -158,13 +158,13 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                     return (
                       <tr key={split.id}>
                         <td>
-                          <Link href={`/statistiky?split=${split.id}`} className="hover:text-gold">
+                          <Link href={`/statistiky?split=${split.id}`} className="hover:text-accent">
                             {split.name}
                           </Link>
                         </td>
                         <td className="text-center">{s.games}</td>
                         <td className="text-center">{pct(s.wins, s.games)}</td>
-                        <td className="text-center font-bold text-gold">{kda(s.kills, s.deaths, s.assists)}</td>
+                        <td className="text-center font-bold text-accent">{kda(s.kills, s.deaths, s.assists)}</td>
                         <td className="text-center text-muted">
                           {(s.kills / s.games).toFixed(1)}/{(s.deaths / s.games).toFixed(1)}/{(s.assists / s.games).toFixed(1)}
                         </td>
@@ -192,10 +192,10 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                     <Link
                       key={h.id}
                       href={`/zapasy/${m.id}?hra=${h.game.gameNumber}`}
-                      className={`card flex flex-wrap items-center gap-4 border-l-4 p-3 hover:border-gold/50 ${h.win ? "border-l-emerald-500/70" : "border-l-red-500/70"}`}
+                      className={`card flex flex-wrap items-center gap-4 border-l-4 p-3 hover:border-accent/50 ${h.win ? "border-l-accent/70" : "border-l-red-500/70"}`}
                     >
                       <div className="w-16 text-xs">
-                        <div className={`font-bold ${h.win ? "text-emerald-300" : "text-red-300"}`}>{h.win ? "VÝHRA" : "PROHRA"}</div>
+                        <div className={`font-bold ${h.win ? "text-accent" : "text-red-300"}`}>{h.win ? "VÝHRA" : "PROHRA"}</div>
                         <div className="text-muted">{fmtDuration(h.game.durationSec)}</div>
                       </div>
                       <ChampIcon v={dd.version} champ={h.champion} size={40} name={dd.champions[h.champion]} />
@@ -234,7 +234,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
 function Big({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div>
-      <div className="h-display text-3xl font-bold text-gold">{value}</div>
+      <div className="h-display text-3xl font-bold text-accent">{value}</div>
       <div className="text-xs uppercase text-muted">{label}</div>
     </div>
   );

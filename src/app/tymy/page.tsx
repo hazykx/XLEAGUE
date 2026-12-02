@@ -38,10 +38,10 @@ export default async function TeamsPage({ searchParams }: { searchParams: Promis
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {list.map((t) => (
-              <Link key={t.id} href={`/tymy/${t.id}`} className="card group flex flex-col items-center p-6 text-center transition hover:-translate-y-0.5 hover:border-gold/50">
+              <Link key={t.id} href={`/tymy/${t.id}`} className="card group flex flex-col items-center p-6 text-center transition hover:-translate-y-0.5 hover:border-accent/50">
                 <TeamLogo team={t} size={96} />
-                <div className="mt-4 text-lg font-bold group-hover:text-gold">{t.name}</div>
-                <div className="badge-gold mt-1">{t.tag}</div>
+                <div className="mt-4 text-lg font-bold group-hover:text-accent">{t.name}</div>
+                <div className="badge-accent mt-1">{t.tag}</div>
                 {t.memberCount !== undefined && <div className="mt-2 text-xs text-muted">{t.memberCount} hráčů na soupisce</div>}
               </Link>
             ))}

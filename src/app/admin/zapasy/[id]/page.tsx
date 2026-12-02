@@ -63,11 +63,11 @@ export default async function AdminMatchPage({ params }: { params: Promise<{ id:
         </Link>
         <div className="mt-2 flex flex-wrap items-center gap-4">
           <TeamLogo team={m.teamA} size={44} />
-          <h1 className="h-display text-2xl font-bold uppercase text-gold-2">
+          <h1 className="h-display text-2xl font-bold text-fg">
             {m.teamA?.name ?? "TBD"} <span className="text-muted">vs</span> {m.teamB?.name ?? "TBD"}
           </h1>
           <TeamLogo team={m.teamB} size={44} />
-          <span className="badge-gold">
+          <span className="badge-accent">
             {m.scoreA}:{m.scoreB} · {MATCH_STATUS_LABELS[m.status]}
           </span>
           <Link href={`/zapasy/${m.id}`} className="btn-secondary btn-sm">
@@ -77,7 +77,7 @@ export default async function AdminMatchPage({ params }: { params: Promise<{ id:
       </div>
 
       {/* ROFL */}
-      <div className="card card-pad border-teal/40">
+      <div className="card card-pad border-accent/40">
         <h2 className="section-title mb-1 text-base">Nahrát hru z replaye (.rofl)</h2>
         <p className="mb-4 text-sm text-muted">
           Ze souboru se načtou statistiky všech hráčů a výsledek hry. Skóre série se přepočítá automaticky. Hráči se
@@ -103,7 +103,7 @@ export default async function AdminMatchPage({ params }: { params: Promise<{ id:
             </select>
           </div>
           <label className="flex items-center gap-2 text-sm sm:col-span-2">
-            <input type="checkbox" name="keepFile" value="1" className="accent-[#c8aa6e]" /> Uložit replay ke stažení na webu
+            <input type="checkbox" name="keepFile" value="1" className="accent-[#c9ec4a]" /> Uložit replay ke stažení na webu
           </label>
           <div className="sm:col-span-2 sm:text-right">
             <SubmitButton pendingText="Načítám replay…">Nahrát a zpracovat</SubmitButton>
@@ -117,14 +117,14 @@ export default async function AdminMatchPage({ params }: { params: Promise<{ id:
         return (
           <div key={g.id} className="card card-pad">
             <div className="mb-3 flex flex-wrap items-center gap-3">
-              <h3 className="font-bold text-gold-2">Hra {g.gameNumber}</h3>
+              <h3 className="font-bold text-fg">Hra {g.gameNumber}</h3>
               <span className="text-sm text-muted">
                 {fmtDuration(g.durationSec)} · patch {g.patch ?? "?"} · {g.roflFileName}
               </span>
               <span className="badge-blue badge border-blue-side/40 bg-blue-side/10 text-blue-300">Modří: {g.blueTeam?.tag}</span>
               <span className="badge border-red-side/40 bg-red-side/10 text-red-300">Červení: {g.redTeam?.tag}</span>
               <span className="badge-green">Vítěz: {g.winningSide === "BLUE" ? g.blueTeam?.tag : g.redTeam?.tag}</span>
-              {unmatched > 0 && <span className="badge-gold">{unmatched} nespárovaných hráčů</span>}
+              {unmatched > 0 && <span className="badge-accent">{unmatched} nespárovaných hráčů</span>}
               <div className="ml-auto flex gap-2">
                 <ActionForm action={swapGameSides} inlineMessage={false} confirm="Prohodit, který tým hrál na modré a červené straně?">
                   <input type="hidden" name="id" value={g.id} />
@@ -164,7 +164,7 @@ export default async function AdminMatchPage({ params }: { params: Promise<{ id:
                       <td>
                         <ActionForm action={linkPlayerStat} className="flex items-center gap-2" inlineMessage={false}>
                           <input type="hidden" name="statId" value={p.id} />
-                          <select name="userId" defaultValue={p.userId ?? ""} className={`input py-1 text-xs ${p.userId ? "" : "border-gold/60"}`}>
+                          <select name="userId" defaultValue={p.userId ?? ""} className={`input py-1 text-xs ${p.userId ? "" : "border-accent/60"}`}>
                             <option value="">— nespárováno —</option>
                             <optgroup label="Hráči týmů">
                               {candidates.map((u) => (
@@ -214,7 +214,7 @@ export default async function AdminMatchPage({ params }: { params: Promise<{ id:
               <input name="scoreB" type="number" min={0} defaultValue={m.scoreB} className="input" />
             </div>
             <label className="flex items-center gap-2 pb-2 text-sm">
-              <input type="checkbox" name="forfeit" value="1" defaultChecked={m.forfeit} className="accent-[#c8aa6e]" /> Kontumace
+              <input type="checkbox" name="forfeit" value="1" defaultChecked={m.forfeit} className="accent-[#c9ec4a]" /> Kontumace
             </label>
             <SubmitButton>Uložit výsledek</SubmitButton>
           </ActionForm>

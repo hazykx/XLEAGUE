@@ -37,7 +37,7 @@ export function ActionForm({
     >
       {children}
       {inlineMessage && state?.error && <p className="mt-2 w-full text-sm text-red-300">{state.error}</p>}
-      {inlineMessage && state?.ok && <p className="mt-2 w-full text-sm text-emerald-300">{state.ok}</p>}
+      {inlineMessage && state?.ok && <p className="mt-2 w-full text-sm text-accent">{state.ok}</p>}
     </form>
   );
 }

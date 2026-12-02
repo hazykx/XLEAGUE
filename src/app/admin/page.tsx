@@ -28,7 +28,7 @@ export default async function AdminHome() {
 
   return (
     <>
-      <h1 className="h-display text-3xl font-bold uppercase text-gold-2">Přehled</h1>
+      <h1 className="h-display text-3xl font-bold text-fg">Přehled</h1>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {[
           ["Hráčů", counts.users],
@@ -37,7 +37,7 @@ export default async function AdminHome() {
           ["Nahraných her", counts.games],
         ].map(([l, v]) => (
           <div key={l} className="card card-pad">
-            <div className="h-display text-3xl font-bold text-gold">{v}</div>
+            <div className="h-display text-3xl font-bold text-accent">{v}</div>
             <div className="text-xs uppercase text-muted">{l}</div>
           </div>
         ))}
@@ -50,7 +50,7 @@ export default async function AdminHome() {
         {split ? (
           <p className="mt-2">
             <Link href={`/admin/splity/${split.id}`} className="link font-semibold">{split.name}</Link>{" "}
-            <span className="badge-teal ml-2">{SPLIT_STATUS_LABELS[split.status]}</span>
+            <span className="badge-accent ml-2">{SPLIT_STATUS_LABELS[split.status]}</span>
           </p>
         ) : (
           <p className="mt-2 text-sm text-muted">Žádný veřejný split. Vytvoř nový v sekci Splity a nastav mu stav „Registrace“.</p>
@@ -63,7 +63,7 @@ export default async function AdminHome() {
         ) : (
           <div className="space-y-2">
             {pending.map((r) => (
-              <Link key={r.id} href={`/admin/splity/${r.splitId}#registrace`} className="flex items-center gap-3 rounded-lg border border-line p-2 hover:border-gold/40">
+              <Link key={r.id} href={`/admin/splity/${r.splitId}#registrace`} className="flex items-center gap-3 rounded-lg border border-line p-2 hover:border-accent/40">
                 <TeamLogo team={r.team} size={28} />
                 <span className="flex-1 font-semibold">{r.team.name}</span>
                 <span className="text-xs text-muted">{r.split.name} · {r.roster.length} hráčů</span>

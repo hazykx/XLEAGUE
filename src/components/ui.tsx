@@ -12,13 +12,13 @@ export function TeamLogo({ team, size = 40, className = "" }: { team: TeamLike; 
         alt={team.name}
         width={size}
         height={size}
-        className={`shrink-0 rounded-md object-contain ${className}`}
+        className={`shrink-0 rounded-lg object-contain ${className}`}
         style={{ width: size, height: size }}
       />
     );
   return (
     <span
-      className={`grid shrink-0 place-items-center rounded-md border border-line bg-panel-2 font-bold text-gold ${className}`}
+      className={`grid shrink-0 place-items-center mono rounded-lg border border-line bg-panel-2 font-bold text-accent ${className}`}
       style={{ width: size, height: size, fontSize: Math.max(10, size / 3.2) }}
     >
       {team?.tag ?? "?"}
@@ -29,7 +29,7 @@ export function TeamLogo({ team, size = 40, className = "" }: { team: TeamLike; 
 export function TeamName({ team, tagOnly = false }: { team: TeamLike; tagOnly?: boolean }) {
   if (!team) return <span className="text-muted">TBD</span>;
   return (
-    <Link href={`/tymy/${team.id}`} className="font-semibold hover:text-gold">
+    <Link href={`/tymy/${team.id}`} className="font-semibold hover:text-accent">
       {tagOnly ? team.tag : team.name}
     </Link>
   );
@@ -37,11 +37,12 @@ export function TeamName({ team, tagOnly = false }: { team: TeamLike; tagOnly?: 
 
 export function PageHeader({ title, subtitle, children }: { title: string; subtitle?: string; children?: React.ReactNode }) {
   return (
-    <div className="border-b border-line bg-gradient-to-b from-panel/60 to-transparent">
-      <div className="container-page flex flex-col gap-4 py-8 sm:flex-row sm:items-end sm:justify-between">
+    <div className="border-b border-line/80">
+      <div className="container-page flex flex-col gap-4 py-10 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="h-display text-3xl font-bold uppercase text-gold-2 sm:text-4xl">{title}</h1>
-          {subtitle && <p className="mt-1 text-muted">{subtitle}</p>}
+          <div className="mono mb-2 text-xs uppercase tracking-[0.15em] text-accent">/ {title}</div>
+          <h1 className="h-display text-4xl text-fg sm:text-5xl">{title}</h1>
+          {subtitle && <p className="mono mt-2 text-sm text-muted">{subtitle}</p>}
         </div>
         {children && <div className="flex flex-wrap items-center gap-3">{children}</div>}
       </div>

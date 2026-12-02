@@ -1,54 +1,69 @@
 @import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
 
 @theme {
-  --color-bg: #070b14;
-  --color-panel: #0e1524;
-  --color-panel-2: #141d31;
-  --color-line: #1f2b45;
-  --color-gold: #c8aa6e;
-  --color-gold-2: #f0e6d2;
-  --color-teal: #0ac8b9;
-  --color-blue-side: #3b82f6;
-  --color-red-side: #ef4444;
-  --color-muted: #8b97ad;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Beaufort for LOL", "Cinzel", "Trajan Pro", Georgia, serif;
+  --color-bg: #0b0b0d;
+  --color-panel: #121215;
+  --color-panel-2: #18181c;
+  --color-line: #232329;
+  --color-fg: #f2f2f0;
+  --color-muted: #85858f;
+  --color-accent: #c9ec4a;
+  --color-accent-dim: #9bb83a;
+  --color-blue-side: #5b8cff;
+  --color-red-side: #ff5c5c;
+  --font-sans: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 html { color-scheme: dark; }
 body {
-  background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(10, 200, 185, 0.07), transparent 60%),
-    radial-gradient(900px 500px at -10% 10%, rgba(200, 170, 110, 0.06), transparent 60%),
-    var(--color-bg);
-  color: #e6ebf5;
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(900px 420px at 85% -120px, rgba(201, 236, 74, 0.09), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+  color: var(--color-fg);
+  font-family: var(--font-sans);
   min-height: 100vh;
+  font-feature-settings: "ss01";
 }
+::selection { background: var(--color-accent); color: #0b0b0d; }
 
 @utility container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
-@utility card { @apply rounded-xl border border-line bg-panel/90 backdrop-blur-sm; }
-@utility card-pad { @apply p-5; }
-@utility h-display { font-family: var(--font-display); letter-spacing: 0.04em; }
-@utility section-title { @apply h-display text-xl font-bold uppercase tracking-wider text-gold-2; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
-@utility btn-primary { @apply btn bg-gold text-bg hover:bg-gold-2; }
-@utility btn-secondary { @apply btn border border-line bg-panel-2 text-gold-2 hover:border-gold/60; }
+@utility card { @apply rounded-2xl border border-line bg-panel/80 backdrop-blur-sm; }
+@utility card-pad { @apply p-5 sm:p-6; }
+@utility h-display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; }
+@utility mono { font-family: var(--font-mono); font-feature-settings: "zero"; }
+@utility section-title {
+  @apply h-display text-xl text-fg;
+  &::before { content: "// "; font-family: var(--font-mono); color: var(--color-accent); font-weight: 500; font-size: 0.8em; letter-spacing: 0; }
+}
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98]; }
+@utility btn-primary { @apply btn bg-accent text-bg hover:bg-[#d8f56f] shadow-[0_0_0_1px_rgba(201,236,74,0.4),0_8px_24px_-8px_rgba(201,236,74,0.45)]; }
+@utility btn-secondary { @apply btn border border-line bg-panel-2 text-fg hover:border-accent/60 hover:text-accent; }
 @utility btn-danger { @apply btn border border-red-500/40 bg-red-500/10 text-red-300 hover:bg-red-500/20; }
-@utility btn-ghost { @apply btn text-muted hover:text-gold-2; }
-@utility btn-sm { @apply px-3 py-1.5 text-xs; }
+@utility btn-ghost { @apply btn text-muted hover:text-fg; }
+@utility btn-sm { @apply rounded-md px-3 py-1.5 text-xs; }
 @utility btn-discord { @apply btn bg-[#5865F2] text-white hover:bg-[#4752c4]; }
-@utility input { @apply w-full rounded-lg border border-line bg-bg/70 px-3 py-2 text-sm text-gold-2 placeholder:text-muted/60 focus:border-gold/70 focus:outline-none; }
-@utility label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-muted; }
-@utility badge { @apply inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold; }
-@utility badge-gold { @apply badge border-gold/40 bg-gold/10 text-gold; }
-@utility badge-teal { @apply badge border-teal/40 bg-teal/10 text-teal; }
+@utility input { @apply w-full rounded-lg border border-line bg-bg/80 px-3 py-2 text-sm text-fg transition placeholder:text-muted/60 focus:border-accent/70 focus:outline-none focus:ring-2 focus:ring-accent/15; }
+@utility label { @apply mb-1.5 block text-[11px] font-medium uppercase tracking-[0.08em] text-muted; font-family: var(--font-mono); }
+@utility badge { @apply inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide; font-family: var(--font-mono); }
+@utility badge-accent { @apply badge border-accent/40 bg-accent/10 text-accent; }
 @utility badge-muted { @apply badge border-line bg-panel-2 text-muted; }
 @utility badge-red { @apply badge border-red-500/40 bg-red-500/10 text-red-300; }
-@utility badge-green { @apply badge border-emerald-500/40 bg-emerald-500/10 text-emerald-300; }
-@utility link { @apply text-gold hover:text-gold-2 hover:underline; }
+@utility badge-green { @apply badge border-accent/40 bg-accent/10 text-accent; }
+@utility link { @apply text-accent underline-offset-4 hover:underline; }
 @utility table {
   @apply w-full text-sm;
-  & th { @apply whitespace-nowrap border-b border-line px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted; }
-  & td { @apply whitespace-nowrap border-b border-line/60 px-3 py-2; }
-  & tbody tr:hover { @apply bg-panel-2/60; }
+  & th { @apply whitespace-nowrap border-b border-line px-3 py-2.5 text-left text-[11px] font-medium uppercase tracking-[0.08em] text-muted; font-family: var(--font-mono); }
+  & td { @apply whitespace-nowrap border-b border-line/60 px-3 py-2.5; }
+  & td.text-center, & td.text-right { font-family: var(--font-mono); font-size: 0.8125rem; }
+  & tbody tr { @apply transition-colors; }
+  & tbody tr:hover { @apply bg-white/[0.025]; }
+  & tbody tr:last-child td { @apply border-b-0; }
 }

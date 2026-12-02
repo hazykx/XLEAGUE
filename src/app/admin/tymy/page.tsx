@@ -10,7 +10,7 @@ export default async function AdminTeams() {
   const list = await db.query.teams.findMany({ orderBy: [asc(teams.disbanded), asc(teams.name)], with: { members: true } });
   return (
     <>
-      <h1 className="h-display text-3xl font-bold uppercase text-gold-2">Týmy</h1>
+      <h1 className="h-display text-3xl font-bold text-fg">Týmy</h1>
       <div className="card overflow-x-auto">
         <table className="table">
           <thead>

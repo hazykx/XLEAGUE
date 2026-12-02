@@ -26,10 +26,10 @@ export async function Header({ leagueName }: { leagueName: string }) {
     { href: "/splity", label: "Archiv" },
   ];
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line/80 bg-bg/70 backdrop-blur-xl">
       <div className="container-page flex h-16 items-center gap-6">
         <Link href="/" className="flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-md border border-gold/50 bg-gradient-to-br from-gold/20 to-transparent h-display text-sm font-bold text-gold">
+          <span className="mono grid h-9 w-9 place-items-center rounded-lg bg-accent text-xs font-bold text-bg">
             {leagueName
               .split(/\s+/)
               .map((w) => w[0])
@@ -37,7 +37,7 @@ export async function Header({ leagueName }: { leagueName: string }) {
               .slice(0, 3)
               .toUpperCase()}
           </span>
-          <span className="hidden h-display text-lg font-bold uppercase text-gold-2 sm:block">{leagueName}</span>
+          <span className="hidden h-display text-lg text-fg sm:block">{leagueName}</span>
         </Link>
         <NavLinks links={links} />
         <div className="ml-auto flex items-center gap-3">

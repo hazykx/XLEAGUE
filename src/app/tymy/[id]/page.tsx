@@ -44,31 +44,31 @@ export default async function TeamPage({ params }: { params: Promise<{ id: strin
         <div className="container-page flex flex-col items-center gap-6 py-10 sm:flex-row">
           <TeamLogo team={team} size={120} />
           <div className="text-center sm:text-left">
-            <div className="badge-gold">{team.tag}</div>
-            <h1 className="h-display mt-2 text-4xl font-bold uppercase text-gold-2">{team.name}</h1>
+            <div className="badge-accent">{team.tag}</div>
+            <h1 className="h-display mt-2 text-4xl font-bold text-fg">{team.name}</h1>
             {team.disbanded && <span className="badge-red mt-2">Rozpuštěný tým</span>}
             {team.description && <p className="mt-2 max-w-2xl text-muted">{team.description}</p>}
           </div>
           <div className="grid grid-cols-3 gap-6 text-center sm:ml-auto">
             <div>
-              <div className="h-display text-3xl font-bold text-gold">
+              <div className="h-display text-3xl font-bold text-accent">
                 {seriesW}–{played.length - seriesW}
               </div>
               <div className="text-xs uppercase text-muted">Série</div>
             </div>
             <div>
-              <div className="h-display text-3xl font-bold text-gold">{stats ? pct(stats.wins, stats.games) : "–"}</div>
+              <div className="h-display text-3xl font-bold text-accent">{stats ? pct(stats.wins, stats.games) : "–"}</div>
               <div className="text-xs uppercase text-muted">Winrate her</div>
             </div>
             <div>
-              <div className="h-display text-3xl font-bold text-gold">{stats ? fmtDuration(Math.round(stats.avgDuration)) : "–"}</div>
+              <div className="h-display text-3xl font-bold text-accent">{stats ? fmtDuration(Math.round(stats.avgDuration)) : "–"}</div>
               <div className="text-xs uppercase text-muted">Prům. délka</div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="container-page grid gap-8 py-8 lg:grid-cols-[1fr_1.3fr]">
+      <div className="container-page grid gap-8 py-8 lg:grid-cols-[1fr_1.3fr] [&>*]:min-w-0">
         <div className="space-y-6">
           <div className="card card-pad">
             <h2 className="section-title mb-4 text-base">Aktuální soupiska</h2>
@@ -77,7 +77,7 @@ export default async function TeamPage({ params }: { params: Promise<{ id: strin
               {members.map((m) => {
                 const ps = allPlayers.find((p) => p.userId === m.userId);
                 return (
-                  <Link key={m.id} href={`/hraci/${m.userId}`} className="flex items-center gap-3 rounded-lg border border-line bg-panel-2/40 p-3 hover:border-gold/40">
+                  <Link key={m.id} href={`/hraci/${m.userId}`} className="flex items-center gap-3 rounded-lg border border-line bg-panel-2/40 p-3 hover:border-accent/40">
                     <Avatar src={discordAvatar(m.user)} size={36} />
                     <div className="flex-1">
                       <div className="font-semibold">{userName(m.user)}</div>
@@ -87,7 +87,7 @@ export default async function TeamPage({ params }: { params: Promise<{ id: strin
                     </div>
                     {ps && (
                       <div className="text-right text-xs text-muted">
-                        <div className="font-semibold text-gold-2">{kda(ps.kills, ps.deaths, ps.assists)} KDA</div>
+                        <div className="font-semibold text-fg">{kda(ps.kills, ps.deaths, ps.assists)} KDA</div>
                         {ps.games} her
                       </div>
                     )}
@@ -146,7 +146,7 @@ export default async function TeamPage({ params }: { params: Promise<{ id: strin
                 ["Věže/hra", (stats.towers / stats.games).toFixed(1)],
               ].map(([l, v]) => (
                 <div key={l as string}>
-                  <div className="text-xl font-bold text-gold-2">{v}</div>
+                  <div className="text-xl font-bold text-fg">{v}</div>
                   <div className="text-[11px] uppercase text-muted">{l}</div>
                 </div>
               ))}

@@ -47,16 +47,16 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
             <span className="badge-muted">BO{m.bestOf}</span>
             <span className={m.status === "LIVE" ? "badge-red" : "badge-muted"}>{MATCH_STATUS_LABELS[m.status]}</span>
             {user?.role === "ADMIN" && (
-              <Link href={`/admin/zapasy/${m.id}`} className="badge-gold">
+              <Link href={`/admin/zapasy/${m.id}`} className="badge-accent">
                 Upravit
               </Link>
             )}
           </div>
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 sm:gap-10">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 sm:gap-10">
             <TeamSide team={m.teamA} dim={done && m.winnerId !== m.teamAId} />
             <div className="text-center">
               {done || m.status === "LIVE" ? (
-                <div className="h-display text-5xl font-bold text-gold-2 sm:text-7xl">
+                <div className="h-display text-5xl font-bold text-fg sm:text-7xl">
                   {m.scoreA}
                   <span className="mx-2 text-muted">:</span>
                   {m.scoreB}
@@ -64,7 +64,7 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
               ) : (
                 <div className="h-display text-3xl font-bold text-muted">VS</div>
               )}
-              <div className="mt-2 text-sm text-gold">{fmtDateTime(m.scheduledAt)}</div>
+              <div className="mt-2 text-sm text-accent">{fmtDateTime(m.scheduledAt)}</div>
               {m.forfeit && <div className="badge-muted mt-2">Kontumace</div>}
             </div>
             <TeamSide team={m.teamB} dim={done && m.winnerId !== m.teamBId} right />
@@ -119,7 +119,7 @@ function TeamSide({ team, dim, right }: { team: { id: string; name: string; tag:
       <TeamLogo team={team} size={88} />
       <div className="text-center sm:text-inherit">
         {team ? (
-          <Link href={`/tymy/${team.id}`} className="text-xl font-bold hover:text-gold sm:text-2xl">
+          <Link href={`/tymy/${team.id}`} className="text-xl font-bold hover:text-accent sm:text-2xl">
             {team.name}
           </Link>
         ) : (

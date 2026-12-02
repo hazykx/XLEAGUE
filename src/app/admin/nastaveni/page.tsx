@@ -6,7 +6,7 @@ export default async function AdminSettings() {
   const s = await getSettings();
   return (
     <>
-      <h1 className="h-display text-3xl font-bold uppercase text-gold-2">Nastavení webu</h1>
+      <h1 className="h-display text-3xl font-bold text-fg">Nastavení webu</h1>
       <div className="card card-pad">
         <ActionForm action={saveSettings} className="space-y-4">
           <div>

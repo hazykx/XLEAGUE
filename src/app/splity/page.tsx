@@ -27,9 +27,9 @@ export default async function SplitsPage() {
               <div key={s.id} className="card card-pad">
                 <div className="flex items-center justify-between">
                   <span className="badge-muted">{s.year} · Split {s.number}</span>
-                  <span className={s.status === "ONGOING" ? "badge-teal" : s.status === "REGISTRATION" ? "badge-gold" : "badge-muted"}>{SPLIT_STATUS_LABELS[s.status]}</span>
+                  <span className={s.status === "ONGOING" ? "badge-accent" : s.status === "REGISTRATION" ? "badge-accent" : "badge-muted"}>{SPLIT_STATUS_LABELS[s.status]}</span>
                 </div>
-                <h2 className="h-display mt-3 text-xl font-bold uppercase text-gold-2">{s.name}</h2>
+                <h2 className="h-display mt-3 text-xl font-bold text-fg">{s.name}</h2>
                 <p className="mt-1 text-sm text-muted">
                   {fmtDate(s.startDate)} – {fmtDate(s.endDate)} · {cmap.get(s.id)?.teams ?? 0} týmů · {cmap.get(s.id)?.matches ?? 0} odehraných zápasů
                 </p>

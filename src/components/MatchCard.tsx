@@ -24,8 +24,8 @@ export function MatchCard({ m, compact = false }: { m: MatchLike; compact?: bool
   const aWin = done && m.winnerId === m.teamA?.id;
   const bWin = done && m.winnerId === m.teamB?.id;
   return (
-    <Link href={`/zapasy/${m.id}`} className="card group block p-4 transition hover:border-gold/50">
-      <div className="mb-3 flex items-center justify-between text-xs text-muted">
+    <Link href={`/zapasy/${m.id}`} className="card group block min-w-0 p-4 transition hover:border-accent/50">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
         <span>
           {m.stage}
           {m.group ? ` · Skupina ${m.group.name}` : ""}
@@ -37,7 +37,7 @@ export function MatchCard({ m, compact = false }: { m: MatchLike; compact?: bool
           {m.status === "CANCELLED" && <span className="badge-muted">{MATCH_STATUS_LABELS.CANCELLED}</span>}
         </span>
       </div>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
         <div className={`flex items-center gap-3 ${done && !aWin ? "opacity-50" : ""}`}>
           <TeamLogo team={m.teamA} size={compact ? 32 : 40} />
           <div className="min-w-0">
@@ -47,11 +47,11 @@ export function MatchCard({ m, compact = false }: { m: MatchLike; compact?: bool
         </div>
         <div className="text-center">
           {done || m.status === "LIVE" ? (
-            <div className="h-display text-2xl font-bold text-gold-2">
+            <div className="h-display text-2xl font-bold text-fg">
               {m.scoreA} <span className="text-muted">:</span> {m.scoreB}
             </div>
           ) : (
-            <div className="text-xs font-semibold text-gold">{fmtDateTime(m.scheduledAt)}</div>
+            <div className="text-xs font-semibold text-accent">{fmtDateTime(m.scheduledAt)}</div>
           )}
           {m.forfeit && <div className="text-[10px] uppercase text-muted">kontumace</div>}
         </div>

@@ -6,7 +6,7 @@ export function StandingsTable({ name, rows, compact = false }: { name: string; 
   return (
     <div className="card overflow-hidden">
       <div className="flex items-center justify-between border-b border-line bg-panel-2/60 px-4 py-3">
-        <h3 className="h-display font-bold uppercase text-gold-2">Skupina {name}</h3>
+        <h3 className="h-display font-bold text-fg">Skupina {name}</h3>
         <span className="text-xs text-muted">{rows.length} týmů</span>
       </div>
       <div className="overflow-x-auto">
@@ -26,15 +26,15 @@ export function StandingsTable({ name, rows, compact = false }: { name: string; 
           <tbody>
             {rows.map((r, i) => (
               <tr key={r.team.id}>
-                <td className={`font-bold ${i < 2 ? "text-teal" : "text-muted"}`}>{i + 1}</td>
+                <td className={`font-bold ${i < 2 ? "text-accent" : "text-muted"}`}>{i + 1}</td>
                 <td>
-                  <Link href={`/tymy/${r.team.id}`} className="flex items-center gap-2 hover:text-gold">
+                  <Link href={`/tymy/${r.team.id}`} className="flex items-center gap-2 hover:text-accent">
                     <TeamLogo team={r.team} size={26} />
                     <span className="font-semibold">{compact ? r.team.tag : r.team.name}</span>
                   </Link>
                 </td>
                 <td className="text-center">{r.played}</td>
-                <td className="text-center text-emerald-300">{r.wins}</td>
+                <td className="text-center text-accent">{r.wins}</td>
                 <td className="text-center text-red-300">{r.losses}</td>
                 {!compact && (
                   <td className="text-center text-muted">
@@ -45,14 +45,14 @@ export function StandingsTable({ name, rows, compact = false }: { name: string; 
                   <td>
                     <div className="flex justify-center gap-1">
                       {r.form.map((f, j) => (
-                        <span key={j} className={`grid h-5 w-5 place-items-center rounded text-[10px] font-bold ${f === "W" ? "bg-emerald-500/20 text-emerald-300" : "bg-red-500/20 text-red-300"}`}>
+                        <span key={j} className={`grid h-5 w-5 place-items-center rounded text-[10px] font-bold ${f === "W" ? "bg-accent/20 text-accent" : "bg-red-500/20 text-red-300"}`}>
                           {f === "W" ? "V" : "P"}
                         </span>
                       ))}
                     </div>
                   </td>
                 )}
-                <td className="text-center font-bold text-gold">{r.points}</td>
+                <td className="text-center font-bold text-accent">{r.points}</td>
               </tr>
             ))}
             {rows.length === 0 && (

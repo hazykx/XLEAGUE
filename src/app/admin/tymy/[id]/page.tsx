@@ -22,7 +22,7 @@ export default async function AdminTeam({ params }: { params: Promise<{ id: stri
         <Link href="/admin/tymy" className="link text-sm">← Týmy</Link>
         <div className="mt-2 flex items-center gap-3">
           <TeamLogo team={team} size={56} />
-          <h1 className="h-display text-3xl font-bold uppercase text-gold-2">{team.name}</h1>
+          <h1 className="h-display text-3xl font-bold text-fg">{team.name}</h1>
           <Link href={`/tymy/${team.id}`} className="btn-secondary btn-sm">Na webu</Link>
         </div>
       </div>
