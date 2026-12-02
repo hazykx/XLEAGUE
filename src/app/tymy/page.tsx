@@ -2,7 +2,10 @@
 import Link from "next/link";
 import { and, asc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { matches, splitRegistrations, teams } from "@/db/schema";
+import { lolAccounts, matches, splitRegistrations, teams } from "@/db/schema";
+import { inArray } from "drizzle-orm";
+import { RankPill } from "@/components/Rank";
+import { refreshStale } from "@/lib/riot";
 import { resolveSplit } from "@/lib/queries";
 import { Empty, PageHeader, TeamLogo } from "@/components/ui";
 import { SplitSelect } from "@/components/SplitSelect";
@@ -77,6 +80,12 @@ export default async function TeamsPage({ searchParams }: { searchParams: Promis
     );
   }
 
+  const userIds = [...new Set(rows.flatMap((r) => r.members.map((m) => m.user.id)))];
+  const accs = userIds.length ? await db.select().from(lolAccounts).where(inArray(lolAccounts.userId, userIds)) : [];
+  const mainAcc = new Map<string, (typeof accs)[number]>();
+  for (const a of accs) if (a.isMain || !mainAcc.has(a.userId)) mainAcc.set(a.userId, a);
+  void refreshStale([...mainAcc.values()].map((a) => a.id)).catch(() => {});
+
   return (
     <>
       <PageHeader title="Týmy" subtitle={showAll ? `${rows.length} aktivních týmů` : `${split?.name} · ${rows.length} týmů`}>
@@ -129,6 +138,9 @@ export default async function TeamsPage({ searchParams }: { searchParams: Promis
                                 <PositionIcon pos={pos} className="h-4 w-4" />
                                 {label}
                               </div>
+                              {mainAcc.get(m.user.id)?.soloTier && (
+                                <RankPill tier={mainAcc.get(m.user.id)!.soloTier} div={mainAcc.get(m.user.id)!.soloRank} />
+                              )}
                             </div>
                           </Link>
                         ) : (

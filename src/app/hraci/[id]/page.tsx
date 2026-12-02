@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asc, eq } from "drizzle-orm";
@@ -5,6 +6,9 @@ import { db } from "@/db";
 import { lolAccounts, splitRosterEntries, teamMembers, users } from "@/db/schema";
 import { getChampionStats, getPlayerHistory, getPlayerStats, getPublicSplits } from "@/lib/queries";
 import { getStaticData } from "@/lib/ddragon";
+import { Flag, RankCrest, RankedBlock, SocialLinks } from "@/components/Rank";
+import { profileIcon, rankLabel, rankScore, refreshStale, riotEnabled } from "@/lib/riot";
+import { countryName } from "@/lib/profile";
 import { Avatar, ChampIcon, Empty, TeamLogo } from "@/components/ui";
 import { discordAvatar, fmtDate, fmtDuration, kda, pct, POSITION_LABELS, userName } from "@/lib/format";
 
@@ -18,6 +22,8 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
   const { id } = await params;
   const user = await db.query.users.findFirst({ where: eq(users.id, id) });
   if (!user) notFound();
+  const accIds = await db.select({ id: lolAccounts.id }).from(lolAccounts).where(eq(lolAccounts.userId, id));
+  await refreshStale(accIds.map((a) => a.id));
   const [accounts, membership, career, champs, history, dd, splits, rosterSpots] = await Promise.all([
     db.select().from(lolAccounts).where(eq(lolAccounts.userId, id)).orderBy(asc(lolAccounts.createdAt)),
     db.query.teamMembers.findFirst({ where: eq(teamMembers.userId, id), with: { team: true } }),
@@ -36,6 +42,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
     await Promise.all(splits.map(async (s) => ({ split: s, stats: (await getPlayerStats(s.id, id))[0] })))
   ).filter((x) => x.stats);
   const minutes = c ? Math.max(1, c.minutes) : 1;
+  const best = [...accounts].sort((a, b) => rankScore(b.soloTier, b.soloRank, b.soloLp) - rankScore(a.soloTier, a.soloRank, a.soloLp))[0];
 
   return (
     <>
@@ -43,10 +50,19 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
         <div className="container-page flex flex-col items-center gap-6 py-10 sm:flex-row">
           <Avatar src={discordAvatar(user)} size={104} />
           <div className="text-center sm:text-left">
-            <h1 className="h-display text-4xl font-bold text-fg">{userName(user)}</h1>
-            <div className="mt-1 text-sm text-muted">
-              @{user.username}
-              {user.mainRole && <> · {POSITION_LABELS[user.mainRole]}</>}
+            <h1 className="h-display text-4xl text-fg">{userName(user)}</h1>
+            <div className="mono mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted sm:justify-start">
+              {user.nationality && (
+                <span className="inline-flex items-center gap-1.5 text-fg">
+                  <Flag code={user.nationality} /> {countryName(user.nationality)}
+                </span>
+              )}
+              {user.realName && <span className="text-fg">{user.realName}</span>}
+              <span>@{user.username}</span>
+              {user.mainRole && <span>{POSITION_LABELS[user.mainRole]}</span>}
+            </div>
+            <div className="mt-3 flex justify-center sm:justify-start">
+              <SocialLinks twitch={user.twitch} kick={user.kick} />
             </div>
             {membership && (
               <Link href={`/tymy/${membership.teamId}`} className="mt-3 inline-flex items-center gap-2 hover:text-accent">
@@ -56,8 +72,21 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
             )}
             {user.bio && <p className="mt-3 max-w-xl whitespace-pre-line text-sm text-muted">{user.bio}</p>}
           </div>
+          {best?.soloTier && (
+            <div className="flex items-center gap-3 rounded-2xl border border-line bg-panel/70 px-4 py-3 sm:ml-auto">
+              <RankCrest tier={best.soloTier} size={48} />
+              <div>
+                <div className="mono text-[10px] uppercase tracking-[0.1em] text-muted">Solo/Duo</div>
+                <div className="text-lg font-semibold">{rankLabel(best.soloTier, best.soloRank)}</div>
+                <div className="mono text-xs text-muted">
+                  {best.soloLp} LP · {(best.soloWins ?? 0) + (best.soloLosses ?? 0)} her ·{" "}
+                  <span className="text-accent">{Math.round(((best.soloWins ?? 0) / Math.max(1, (best.soloWins ?? 0) + (best.soloLosses ?? 0))) * 100)} %</span>
+                </div>
+              </div>
+            </div>
+          )}
           {c && (
-            <div className="grid grid-cols-3 gap-6 text-center sm:ml-auto">
+            <div className={`grid grid-cols-3 gap-6 text-center ${best?.soloTier ? "" : "sm:ml-auto"}`}>
               <Big label="Her" value={c.games} />
               <Big label="Winrate" value={pct(c.wins, c.games)} />
               <Big label="KDA" value={kda(c.kills, c.deaths, c.assists)} />
@@ -73,16 +102,23 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
             {accounts.length === 0 ? (
               <p className="text-sm text-muted">Žádné přidané účty.</p>
             ) : (
-              <ul className="space-y-2 text-sm">
+              <div className="space-y-4">
                 {accounts.map((a) => (
-                  <li key={a.id} className="flex items-center gap-2">
-                    <span className="font-semibold">{a.gameName}</span>
-                    <span className="text-muted">#{a.tagLine}</span>
-                    <span className="badge-muted">{a.server}</span>
-                    {a.isMain && <span className="badge-accent">Hlavní</span>}
-                  </li>
+                  <div key={a.id} className="space-y-2">
+                    <div className="flex items-center gap-2 text-sm">
+                      {profileIcon(dd.version, a.profileIconId) && (
+                        <img src={profileIcon(dd.version, a.profileIconId)!} alt="" className="h-7 w-7 rounded-lg" />
+                      )}
+                      <span className="font-semibold">{a.gameName}</span>
+                      <span className="text-muted">#{a.tagLine}</span>
+                      <span className="badge-muted">{a.server}</span>
+                      {a.isMain && <span className="badge-accent">Hlavní</span>}
+                      {a.summonerLevel && <span className="mono ml-auto text-xs text-muted">lvl {a.summonerLevel}</span>}
+                    </div>
+                    {riotEnabled() && a.rankUpdatedAt && !a.riotError && <RankedBlock acc={a} />}
+                  </div>
                 ))}
-              </ul>
+              </div>
             )}
           </div>
 

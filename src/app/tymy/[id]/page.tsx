@@ -2,7 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { splitRegistrations, teamMembers, teams } from "@/db/schema";
+import { lolAccounts, splitRegistrations, teamMembers, teams } from "@/db/schema";
+import { inArray } from "drizzle-orm";
+import { RankPill } from "@/components/Rank";
+import { refreshStale } from "@/lib/riot";
 import { getChampionStats, getTeamMatches, getTeamStats, getPlayerStats } from "@/lib/queries";
 import { getStaticData } from "@/lib/ddragon";
 import { Avatar, ChampIcon, Empty, PageHeader, TeamLogo } from "@/components/ui";
@@ -33,6 +36,10 @@ export default async function TeamPage({ params }: { params: Promise<{ id: strin
     getStaticData(),
   ]);
   const stats = teamStats.find((s) => s.teamId === id);
+  const accs = members.length ? await db.select().from(lolAccounts).where(inArray(lolAccounts.userId, members.map((m) => m.userId))) : [];
+  const mainAcc = new Map<string, (typeof accs)[number]>();
+  for (const a of accs) if (a.isMain || !mainAcc.has(a.userId)) mainAcc.set(a.userId, a);
+  void refreshStale([...mainAcc.values()].map((a) => a.id)).catch(() => {});
   const allPlayers = await getPlayerStats(null);
   members.sort((a, b) => (a.role === "CAPTAIN" ? -1 : b.role === "CAPTAIN" ? 1 : 0));
   const upcoming = matchList.filter((m) => m.status === "SCHEDULED" || m.status === "LIVE").reverse();
@@ -86,6 +93,9 @@ export default async function TeamPage({ params }: { params: Promise<{ id: strin
                         {m.position && <PositionIcon pos={m.position} className="h-4 w-4" />}
                         {m.position ? POSITION_LABELS[m.position] : "—"} · {TEAM_ROLE_LABELS[m.role]}
                       </div>
+                      {mainAcc.get(m.userId)?.soloTier && (
+                        <RankPill tier={mainAcc.get(m.userId)!.soloTier} div={mainAcc.get(m.userId)!.soloRank} lp={mainAcc.get(m.userId)!.soloLp} />
+                      )}
                     </div>
                     {ps && (
                       <div className="text-right text-xs text-muted">

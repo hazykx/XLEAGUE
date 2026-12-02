@@ -28,6 +28,10 @@ export async function addLolAccountFor(userId: string, riotId: string, server: s
   if (exists) throw new Error("Tento LoL účet už má někdo přiřazený.");
   const count = (await db.select().from(lolAccounts).where(eq(lolAccounts.userId, userId))).length;
   if (count >= 10) throw new Error("Maximálně 10 účtů.");
-  await db.insert(lolAccounts).values({ userId, gameName, tagLine, riotIdKey: key, server: server || "EUNE", isMain: count === 0 });
+  const [row] = await db
+    .insert(lolAccounts)
+    .values({ userId, gameName, tagLine, riotIdKey: key, server: server || "EUNE", isMain: count === 0 })
+    .returning();
+  return row.id;
 }
 

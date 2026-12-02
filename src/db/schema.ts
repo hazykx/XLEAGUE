@@ -39,6 +39,10 @@ export const users = pgTable("users", {
   role: roleEnum("role").notNull().default("USER"),
   bio: text("bio"),
   mainRole: positionEnum("main_role"),
+  realName: text("real_name"),
+  nationality: text("nationality"),
+  twitch: text("twitch"),
+  kick: text("kick"),
   createdAt: createdAt(),
 });
 
@@ -53,6 +57,22 @@ export const lolAccounts = pgTable("lol_accounts", {
   riotIdKey: text("riot_id_key").notNull().unique(),
   server: text("server").notNull().default("EUNE"),
   isMain: boolean("is_main").notNull().default(false),
+  // data z Riot API (cache)
+  puuid: text("puuid"),
+  summonerLevel: integer("summoner_level"),
+  profileIconId: integer("profile_icon_id"),
+  soloTier: text("solo_tier"),
+  soloRank: text("solo_rank"),
+  soloLp: integer("solo_lp"),
+  soloWins: integer("solo_wins"),
+  soloLosses: integer("solo_losses"),
+  flexTier: text("flex_tier"),
+  flexRank: text("flex_rank"),
+  flexLp: integer("flex_lp"),
+  flexWins: integer("flex_wins"),
+  flexLosses: integer("flex_losses"),
+  riotError: text("riot_error"),
+  rankUpdatedAt: timestamp("rank_updated_at", { withTimezone: true }),
   createdAt: createdAt(),
 });
 
