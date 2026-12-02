@@ -14,7 +14,7 @@ import {
 
 // ---------- nastavení webu ----------
 export const DEFAULT_SETTINGS = {
-  leagueName: "Česká LoL Liga",
+  leagueName: "X League",
   tagline: "Amatérská League of Legends liga pro týmy z Česka a Slovenska",
   intro:
     "Vítej v naší lize! Hrajeme tři splity ročně, každý se základní částí ve skupinách a playoff. Přihlas se přes Discord, založ tým, pozvi spoluhráče a přihlas se do nadcházejícího splitu.",
