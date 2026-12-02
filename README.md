@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# XLEAGUE – web pro League of Legends ligu
 
-## Getting Started
+Next.js 15 + PostgreSQL (Drizzle ORM) + přihlášení přes Discord.
 
-First, run the development server:
+## Co web umí
+
+- **Přihlášení přes Discord**, profil hráče, správa LoL účtů (Riot ID)
+- **Týmy** – založení (název, 3písmenná zkratka, logo), pozvánky, role, předání kapitánství, rozpuštění
+- **Splity** (3 ročně) – registrace týmů se soupiskou, schvalování adminem, archiv všech splitů (data zůstávají)
+- **Úvodní stránka** se mění podle stavu splitu: *Registrace* → přihlašování týmů, *Probíhá/Ukončen* → tabulky skupin a zápasy
+- **Tabulka, Zápasy, Statistiky** (hráči, týmy, championi), profil hráče s match history
+- **Import zápasů z .rofl** – statistiky všech hráčů, scoreboard, automatické skóre série, automatické určení stran
+- **Administrace** – splity, skupiny, generátor rozpisu (každý s každým), zápasy, výsledky, kontumace, týmy, hráči, admin práva, texty webu
+
+## Lokální spuštění
 
 ```bash
+cp .env.example .env    # vyplň hodnoty
+npm install
+npm run db:migrate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Nastavení Discord přihlášení
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. https://discord.com/developers/applications → **New Application**
+2. **OAuth2** → zkopíruj *Client ID* a *Client Secret* do `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET`
+3. **OAuth2 → Redirects** přidej: `https://TVOJE-DOMENA/api/auth/callback/discord`
+4. Svoje Discord ID (Discord → Nastavení → Pokročilé → Režim vývojáře, pak pravý klik na sebe → Kopírovat ID) dej do `ADMIN_DISCORD_IDS`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Změny databáze
 
-## Learn More
+Schéma je v `src/db/schema.ts`. Po úpravě spusť `npm run db:generate` – vznikne SQL migrace ve složce `drizzle/`, která se na serveru aplikuje automaticky při startu.
 
-To learn more about Next.js, take a look at the following resources:
+## Jak funguje import .rofl
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Replay obsahuje na konci hry kompletní tabulku statistik (JSON). Parser (`src/lib/rofl.ts`) zvládá starý i nový formát (ROFL2).
+Hráči se párují podle Riot ID z profilů; nespárované hráče jde v administraci přiřadit ručně a jejich Riot ID se uloží pro příště.
+Strana (modrá/červená) se určí automaticky podle spárovaných hráčů, případně ji admin zvolí ručně nebo prohodí.
